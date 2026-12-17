@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "Dark Everywhere",
+  "name": "Dusk Switch",
   "version": "1.0.0",
   "description": "Uses a site's native dark mode when it has one, otherwise darkens it with CSS.",
   "homepage_url": "https://github.com/sevas/dark-everywhere",
@@ -14,7 +14,7 @@
   },
   "permissions": ["browserSettings", "storage", "activeTab", "alarms"],
   "icons": { "48": "icon.svg", "96": "icon.svg" },
-  "browser_action": { "default_title": "Dark Everywhere", "default_popup": "popup.html", "default_icon": "icon.svg" },
+  "browser_action": { "default_title": "Dusk Switch", "default_popup": "popup.html", "default_icon": "icon.svg" },
   "background": { "scripts": ["background.js"] },
   "content_scripts": [{
     "matches": ["<all_urls>"],

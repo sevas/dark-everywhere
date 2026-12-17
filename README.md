@@ -1,4 +1,4 @@
-# Dark Everywhere
+# Dusk Switch
 
 A small Firefox extension that makes every website dark.
 
@@ -11,7 +11,7 @@ Requires Firefox 140 or later (142 on Android).
 
 ## Screenshots
 
-| | Without | With Dark Everywhere |
+| | Without | With Dusk Switch |
 |---|---|---|
 | **Site with a native dark theme** (GitHub switches to its own) | ![GitHub, light](docs/github-before.png) | ![GitHub, native dark](docs/github-after.png) |
 | **Site without one** (Hacker News gets the CSS fallback) | ![Hacker News, light](docs/hn-before.png) | ![Hacker News, inverted](docs/hn-after.png) |
