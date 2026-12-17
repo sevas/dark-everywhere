@@ -34,3 +34,7 @@ Increase `version` in `manifest.json` before signing again.
 - Darkness is judged from the `html`/`body` background, so a dark site that paints its background on an inner element can be wrongly inverted.
 - Turning a site off only disables the CSS fallback; sites with native dark mode still follow the global setting.
 - The schedule is checked once a minute.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
