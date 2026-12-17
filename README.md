@@ -7,7 +7,7 @@ A small Firefox extension that makes every website dark.
 - **Per-site toggle:** turn the fallback off for any site from the toolbar popup.
 - **Schedule:** optionally only run between two times, e.g. 19:00–07:00.
 
-Requires Firefox 106 or later.
+Requires Firefox 140 or later (142 on Android).
 
 ## Try it
 

@@ -1,9 +1,17 @@
 {
   "manifest_version": 2,
   "name": "Dark Everywhere",
-  "version": "1.0",
+  "version": "1.0.0",
   "description": "Uses a site's native dark mode when it has one, otherwise darkens it with CSS.",
-  "browser_specific_settings": { "gecko": { "id": "dark-everywhere@local", "strict_min_version": "106.0" } },
+  "homepage_url": "https://github.com/sevas/dark-everywhere",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "dark-everywhere@sevas",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  },
   "permissions": ["browserSettings", "storage", "activeTab", "alarms"],
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_action": { "default_title": "Dark Everywhere", "default_popup": "popup.html", "default_icon": "icon.svg" },
