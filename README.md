@@ -1,0 +1,36 @@
+# Dark Everywhere
+
+A small Firefox extension that makes every website dark.
+
+- **Native first:** tells sites you prefer dark mode, so sites with their own dark theme use it.
+- **CSS fallback:** if a page still renders light, it inverts the page's colours (images and videos are kept normal).
+- **Per-site toggle:** turn the fallback off for any site from the toolbar popup.
+- **Schedule:** optionally only run between two times, e.g. 19:00–07:00.
+
+Requires Firefox 106 or later.
+
+## Try it
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and pick `manifest.json`.
+
+It stays loaded until Firefox restarts.
+
+## Install permanently
+
+Regular Firefox only installs signed extensions. Sign it for your own use (unlisted) with
+[API keys from addons.mozilla.org](https://addons.mozilla.org/developers/addon/api/key/):
+
+```sh
+npx web-ext sign --channel=unlisted --api-key=YOUR_KEY --api-secret=YOUR_SECRET
+```
+
+Then install the `.xpi` from `web-ext-artifacts/` via `about:addons` → gear → **Install Add-on From File…**.
+Increase `version` in `manifest.json` before signing again.
+
+## Limitations
+
+- Pages without a native dark mode may flash white while loading.
+- Darkness is judged from the `html`/`body` background, so a dark site that paints its background on an inner element can be wrongly inverted.
+- Turning a site off only disables the CSS fallback; sites with native dark mode still follow the global setting.
+- The schedule is checked once a minute.
