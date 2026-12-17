@@ -9,6 +9,17 @@ A small Firefox extension that makes every website dark.
 
 Requires Firefox 140 or later (142 on Android).
 
+## Screenshots
+
+| | Without | With Dark Everywhere |
+|---|---|---|
+| **Site with a native dark theme** (GitHub switches to its own) | ![GitHub, light](docs/github-before.png) | ![GitHub, native dark](docs/github-after.png) |
+| **Site without one** (Hacker News gets the CSS fallback) | ![Hacker News, light](docs/hn-before.png) | ![Hacker News, inverted](docs/hn-after.png) |
+
+The toolbar popup, with the per-site toggle and the schedule:
+
+![Popup](docs/popup.png)
+
 ## Try it
 
 1. Open `about:debugging#/runtime/this-firefox`.
