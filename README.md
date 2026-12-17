@@ -39,6 +39,14 @@ npx web-ext sign --channel=unlisted --api-key=YOUR_KEY --api-secret=YOUR_SECRET
 Then install the `.xpi` from `web-ext-artifacts/` via `about:addons` → gear → **Install Add-on From File…**.
 Increase `version` in `manifest.json` before signing again.
 
+## Releasing to addons.mozilla.org
+
+The first version is submitted by hand on the [developer hub](https://addons.mozilla.org/developers/).
+After that, [a GitHub Action](.github/workflows/publish.yml) submits each new version:
+
+1. Add repo secrets `AMO_API_KEY` and `AMO_API_SECRET` ([get keys](https://addons.mozilla.org/developers/addon/api/key/)).
+2. Bump `version` in `manifest.json`, commit, then tag and push: `git tag v1.0.1 && git push --tags`.
+
 ## Limitations
 
 - Pages without a native dark mode may flash white while loading.
