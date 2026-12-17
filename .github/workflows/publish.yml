@@ -1,6 +1,7 @@
-# Publishes a new version to addons.mozilla.org when you push a tag like v1.0.1.
+# On a tag like v1.0.1: submits the version to addons.mozilla.org, waits for Mozilla to sign it,
+# then creates a GitHub release with the signed .xpi attached.
 # Needs repo secrets AMO_API_KEY and AMO_API_SECRET (https://addons.mozilla.org/developers/addon/api/key/).
-name: Publish to AMO
+name: Publish
 
 on:
   push:
@@ -9,6 +10,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # create the release
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,9 +24,15 @@ jobs:
 
       - run: npx web-ext@10 lint
 
-      - name: Submit to AMO
-        # Submits and returns; Mozilla's review then publishes it.
-        run: npx web-ext@10 sign --channel=listed --approval-timeout=0
+      - name: Submit to AMO and download the signed .xpi
+        # Automatic signing usually takes a few minutes; a human review may still follow later.
+        # amo-metadata.json is required to create the listing on the first submission.
+        run: npx web-ext@10 sign --channel=listed --amo-metadata=amo-metadata.json --approval-timeout=1800000
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_API_KEY }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+
+      - name: Create GitHub release
+        run: gh release create "$GITHUB_REF_NAME" web-ext-artifacts/*.xpi --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

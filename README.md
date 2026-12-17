@@ -41,8 +41,9 @@ Increase `version` in `manifest.json` before signing again.
 
 ## Releasing to addons.mozilla.org
 
-The first version is submitted by hand on the [developer hub](https://addons.mozilla.org/developers/).
-After that, [a GitHub Action](.github/workflows/publish.yml) submits each new version:
+[A GitHub Action](.github/workflows/publish.yml) submits each tagged version to AMO, waits for Mozilla to sign it,
+and creates a GitHub release with the signed `.xpi` attached. Listing details for the first submission come from
+[amo-metadata.json](amo-metadata.json).
 
 1. Add repo secrets `AMO_API_KEY` and `AMO_API_SECRET` ([get keys](https://addons.mozilla.org/developers/addon/api/key/)).
 2. Bump `version` in `manifest.json`, commit, then tag and push: `git tag v1.0.1 && git push --tags`.

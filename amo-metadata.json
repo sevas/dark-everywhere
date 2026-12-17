@@ -1,0 +1,5 @@
+{
+  "summary": { "en-US": "Makes every website dark: uses a site's own dark theme when it has one, otherwise darkens it with CSS. Per-site toggle and optional schedule." },
+  "categories": ["appearance"],
+  "version": { "license": "MIT" }
+}
